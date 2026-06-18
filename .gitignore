@@ -1,0 +1,30 @@
+# Segredos e ambientes
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Backups e dumps
+*.sql
+*.dump
+*.bak
+*.backup
+backups/
+server-backups/
+
+# Logs e temporários
+*.log
+.DS_Store
+.tmp/
+tmp/
+.cache/
+
+# Dependências locais
+node_modules/
+vendor/
+.venv/

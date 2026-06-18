@@ -1,0 +1,28 @@
+---
+description: Regras para manutenção segura do repositório lab-work-coolify
+alwaysApply: true
+---
+
+# Regras do projeto
+
+Este repositório é público e contém documentação/scripts para operação de proxy Coolify. Não trate como aplicação local executável.
+
+## Arquitetura
+
+A arquitetura esperada é host Ubuntu com Docker, Coolify, rede Docker `coolify` e proxy Traefik gerenciado pelo Coolify. O domínio público deve chegar ao `coolify-proxy`, que encaminha tráfego para `http://coolify:8080`.
+
+## Convenções
+
+Scripts devem ser Bash com `set -euo pipefail`, variáveis configuráveis por ambiente, mensagens claras e backups antes de alterações. Documentação deve explicar impacto operacional e rollback.
+
+## O que não fazer
+
+Não criar segredos fictícios como se fossem reais. Não commitar `.env`, chaves SSH, tokens, dumps, cookies, sessões, hashes, backups de `/root` ou saídas completas sensíveis de inspeção Docker. Não assumir que o script pode ser executado localmente.
+
+## Áreas protegidas
+
+Arquivos em `scripts/` e `infra/traefik/dynamic/` têm impacto operacional. Qualquer mudança deve preservar reversibilidade, idempotência e clareza de validação.
+
+## Fluxo de contribuição
+
+Leia `README.md`, `ENVIRONMENT.md` e `docs/RUNBOOK.md` antes de alterar scripts. Prefira mudanças pequenas, documente consequências e mantenha SemVer nas releases.

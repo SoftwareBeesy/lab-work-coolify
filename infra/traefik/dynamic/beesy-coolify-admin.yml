@@ -1,0 +1,12 @@
+http:
+  routers:
+    beesy-coolify-http:
+      rule: "Host(`www.beesy.ia.br`)"
+      entryPoints:
+        - http
+      service: beesy-coolify-service
+  services:
+    beesy-coolify-service:
+      loadBalancer:
+        servers:
+          - url: "http://coolify:8080"
